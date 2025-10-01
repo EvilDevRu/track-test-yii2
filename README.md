@@ -15,3 +15,11 @@ cp app/var/www/.env.dist app/var/www/.env
 make up
 make install
 ```
+
+Создание токена
+
+```shell
+./yii token/create
+```
+
+Примеры запросов тут: app/var/www/modules/Track/http/default.http
