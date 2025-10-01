@@ -50,10 +50,18 @@ class Track extends \yii\db\ActiveRecord
     /**
      * {@inheritdoc}
      */
+    public static function find(): TrackQuery
+    {
+        return new TrackQuery(get_called_class());
+    }
+
+    /**
+     * {@inheritdoc}
+     */
     public function rules(): array
     {
         return [
-            [['status'], 'default', 'value' => 'new'],
+            [['status'], 'default', 'value' => self::STATUS_NEW],
             [['track_number'], 'required'],
             [['track_number'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 20],

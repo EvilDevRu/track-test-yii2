@@ -1,0 +1,29 @@
+### Список треков
+GET http://172.19.51.2/v1/track/default/?filter[status]=new
+Content-Type: application/json
+
+### Просмотр трека
+GET http://172.19.51.2/v1/track/default/view/?id=2
+Content-Type: application/json
+
+### Создание трека
+POST http://172.19.51.2/v1/track/default/create/
+Content-Type: application/json
+
+{
+    "status": "new",
+    "track_number": "test"
+}
+
+### Редактирование трека
+POST http://172.19.51.2/v1/track/default/update/?id=2
+Content-Type: application/json
+
+{
+    "status": "new",
+    "track_number": "test2"
+}
+
+### Удаление трека
+DELETE http://172.19.51.2/v1/track/default/delete/?id=2
+Content-Type: application/json

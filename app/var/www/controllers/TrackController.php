@@ -7,6 +7,7 @@ use app\models\TrackSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\web\Response;
 
 /**
  * TrackController implements the CRUD actions for Track model.
@@ -53,7 +54,7 @@ class TrackController extends Controller
      * @return string
      * @throws NotFoundHttpException if the model cannot be found
      */
-    public function actionView($id): string
+    public function actionView(int $id): string
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
@@ -63,9 +64,9 @@ class TrackController extends Controller
     /**
      * Creates a new Track model.
      * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
+     * @return string|Response
      */
-    public function actionCreate(): \yii\web\Response|string
+    public function actionCreate(): Response|string
     {
         $model = new Track();
 
@@ -86,10 +87,10 @@ class TrackController extends Controller
      * Updates an existing Track model.
      * If update is successful, the browser will be redirected to the 'view' page.
      * @param int $id ID
-     * @return string|\yii\web\Response
+     * @return string|Response
      * @throws NotFoundHttpException if the model cannot be found
      */
-    public function actionUpdate($id): \yii\web\Response|string
+    public function actionUpdate(int $id): Response|string
     {
         $model = $this->findModel($id);
 
@@ -106,10 +107,10 @@ class TrackController extends Controller
      * Deletes an existing Track model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
      * @param int $id ID
-     * @return \yii\web\Response
+     * @return Response
      * @throws NotFoundHttpException if the model cannot be found
      */
-    public function actionDelete($id): \yii\web\Response
+    public function actionDelete(int $id): Response
     {
         $this->findModel($id)->delete();
 
@@ -123,7 +124,7 @@ class TrackController extends Controller
      * @return Track the loaded model
      * @throws NotFoundHttpException if the model cannot be found
      */
-    protected function findModel($id): Track
+    protected function findModel(int $id): Track
     {
         if (($model = Track::findOne(['id' => $id])) !== null) {
             return $model;

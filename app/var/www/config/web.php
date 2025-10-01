@@ -6,7 +6,9 @@ use League\Tactician\Handler\CommandNameExtractor\ClassNameExtractor;
 use League\Tactician\Handler\Locator\CallableLocator;
 use League\Tactician\Handler\MethodNameInflector\InvokeInflector;
 use League\Tactician\Plugins\LockingMiddleware;
+use yii\base\Module;
 use yii\di\ServiceLocator;
+use yii\web\JsonParser;
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
@@ -20,10 +22,6 @@ $config = [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
-        'request' => [
-            // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-            'cookieValidationKey' => 'BRVg4vRMKhY1V768L3qDTb6V-D9fCe7K',
-        ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
         ],
@@ -51,13 +49,24 @@ $config = [
         ],
         'db' => $db,
         'urlManager' => [
-            'class' => 'yii\web\UrlManager',
+            'class' => \yii\web\UrlManager::class,
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
                 '<controller:\w+>/<id:\d+>' => '<controller>/view',
                 '<controller:\w+>/<action:\w+>/<id:\d+>' => '<controller>/<action>',
                 '<controller:\w+>/<action:\w+>' => '<controller>/<action>',
+                '<module:[\w\-]+>/<controller:[\w\-]+>/<action:\w+>/<id:\d+>' => '<module>/<controller>/<action>',
+                '<module:[\w\-]+>/<controller:[\w\-]+>/<action:\w+>' => '<module>/<controller>/<action>',
+            ],
+        ],
+        'request' => [
+            'cookieValidationKey' => 'BRVg4vRMKhY1V768L3qDTb6V-D9fCe7K',
+            'parsers' => [
+                'application/json' => JsonParser::class,
+            ],
+            'trustedHosts' => [
+                '10.0.0.0/16',
             ],
         ],
     ],
@@ -84,7 +93,14 @@ $config = [
         ],
     ],
     'params' => $params,
-    'modules' => [],
+    'modules' => [
+        'v1' => [
+            'class' => Module::class,
+            'modules' => [
+                'track' => \app\modules\Track\Module::class,
+            ]
+        ],
+    ],
 ];
 
 if (YII_ENV_DEV) {
